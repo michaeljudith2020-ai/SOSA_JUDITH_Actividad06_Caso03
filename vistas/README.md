@@ -1,0 +1,2 @@
+# Vistas
+La interfaz se renderiza desde `public/index.php` en esta versión compacta; los componentes de dominio y acceso a datos permanecen separados en `src/`. Esta carpeta se reserva para la extracción de plantillas en la siguiente iteración.

@@ -1,0 +1,14 @@
+flowchart LR
+ O[Operador] --> CU1[CU01 Ver expediente]
+ O --> CU2[CU02 Enviar solicitud]
+ J[Jefe de planta] --> CU3[CU03 Cerrar tiraje]
+ J --> CU4[CU04 Devolver solicitud]
+ A[Auditoría] --> CU5[CU05 Consultar resumen]
+ CU2 -. include .-> P[CU06 Verificar permisos]
+ CU3 -. include .-> P
+ CU4 -. include .-> P
+ CU3 --> R{Merma > 5%?}
+ R -->|No| OK[Cerrar sin incidencia]
+ R -->|Sí| I[Abrir incidencia y cerrar]
+ A --> CU7[CU07 Exportar CSV]
+ CU7 -. extend .-> CU5

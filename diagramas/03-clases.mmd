@@ -1,0 +1,22 @@
+classDiagram
+ class Controlador {+enviar()+confirmar()+verResultado()}
+ class ServicioTiraje {+validarAlcance()+resolverRama()+confirmar()}
+ class Repositorio {<<interface>> +bloquear(id)+buscarClave(clave)+guardar(resultado)}
+ class RepositorioPDO {+conexion: PDO +bloquear(id)+buscarClave(clave)+guardar(resultado)}
+ class Cuenta {+id:int +rol:Rol +sedeId:int}
+ class Tiraje {+id:int +version:int +estado:Estado +sedeId:int}
+ class Confirmacion {+clave:string +huella:string +cuentaId:int +resultadoId:int}
+ class Parte {+id:int +merma:int +origenId:int}
+ class Resma {+id:int +entregados:int}
+ class Reporte {<<abstract>> +filtrar(sede,fechas)+renderizar(filas)}
+ class ReporteHTML {+renderizar(filas)}
+ class ReporteCSV {+renderizar(filas)}
+ Controlador --> ServicioTiraje
+ ServicioTiraje --> Repositorio
+ Repositorio <|.. RepositorioPDO
+ Cuenta "1" --> "0..*" Tiraje
+ Tiraje "1" --> "1..*" Parte
+ Parte "*" --> "1" Resma
+ Tiraje "1" --> "0..1" Confirmacion
+ Reporte <|-- ReporteHTML
+ Reporte <|-- ReporteCSV

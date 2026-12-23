@@ -1,0 +1,20 @@
+{
+  "_readme": [
+    "This file locks the project dependencies; there are no third-party packages."
+  ],
+  "content-hash": "6f460d276d3017408348ca00b31a059e",
+  "packages": [],
+  "packages-dev": [],
+  "aliases": [],
+  "minimum-stability": "stable",
+  "stability-flags": {},
+  "prefer-stable": false,
+  "prefer-lowest": false,
+  "platform": {
+    "php": "^8.1",
+    "ext-pdo": "*",
+    "ext-pdo_mysql": "*"
+  },
+  "platform-dev": {},
+  "plugin-api-version": "2.6.0"
+}

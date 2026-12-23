@@ -1,0 +1,32 @@
+sequenceDiagram
+ actor N as Navegador
+ participant C as Controlador
+ participant S as ServicioTiraje
+ participant R as Repositorio PDO
+ participant DB as MySQL
+ N->>C: POST clave + versión
+ C->>S: cuenta y solicitud
+ S->>R: Consultar expediente / ámbito
+ R->>DB: Leer sede y autor
+ DB-->>S: Ámbito actual
+ alt rol, sede o autor sin permiso
+  S-->>N: 403 sin cambios
+ else autorizado
+  S->>R: Iniciar operación
+  R->>DB: BEGIN + bloqueo FOR UPDATE
+  DB-->>S: Versión, clave y datos vigentes
+  alt misma clave y mismo contenido ya confirmado
+   S-->>N: Comprobante original
+  else clave reutilizada cambiada o versión antigua
+   R->>DB: ROLLBACK
+   S-->>N: 409 conflicto
+  else reglas válidas
+   alt merma <= 5%
+    S->>R: Guardar resultado y devoluciones
+   else merma > 5%
+    S->>R: Guardar resultado, incidencia y devoluciones
+   end
+   R->>DB: COMMIT
+   S-->>N: 303 consultar resultado
+  end
+ end
